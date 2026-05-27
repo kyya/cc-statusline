@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- 🖥️ **Hostname Display** - Optional feature to show the machine hostname on the status line
+  - Useful for SSH / remote sessions where you want to know which machine Claude Code is running on
+  - Off by default; enable it from the feature selection prompt
+  - Reads `hostname -s` from the system (the hostname is not part of Claude Code's JSON input), with a `$HOSTNAME` fallback
+  - Hidden automatically when the hostname cannot be resolved
+
 ## [1.4.0] - 2025-12-24
 
 ### Changed

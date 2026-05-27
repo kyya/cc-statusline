@@ -31,6 +31,7 @@ model_color() { if [ "$use_color" -eq 1 ]; then printf '\\033[38;5;147m'; fi; } 
 version_color() { if [ "$use_color" -eq 1 ]; then printf '\\033[38;5;180m'; fi; } # soft yellow
 cc_version_color() { if [ "$use_color" -eq 1 ]; then printf '\\033[38;5;249m'; fi; } # light gray
 style_color() { if [ "$use_color" -eq 1 ]; then printf '\\033[38;5;245m'; fi; } # gray
+host_color() { if [ "$use_color" -eq 1 ]; then printf '\\033[38;5;208m'; fi; } # orange
 rst() { if [ "$use_color" -eq 1 ]; then printf '\\033[0m'; fi; }
 `
 }

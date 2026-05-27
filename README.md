@@ -100,6 +100,7 @@ jq --version
 Enhance your Claude Code terminal with useful information:
 
 - **📁 Directory Display** - Current folder with `~` abbreviation
+- **🖥️ Hostname** - Machine hostname, handy for SSH / remote sessions *(optional, off by default)*
 - **🌿 Git Integration** - Current branch name  
 - **🤖 Model Info** - Shows which Claude model you're using plus Claude Code version
 - **🧠 Context Usage** - Real-time context window usage with progress bars **(requires jq)**
@@ -126,6 +127,7 @@ Enhance your Claude Code terminal with useful information:
 | 🧠 **Context** | Remaining context with progress bar | `83% [========--]` |
 | 💰 **Cost** | Live costs with highlighted burn rate | `$49.00 ($16.55/h)` |
 | ⌛ **Session** | Time until reset with progress | `3h 7m until reset at 01:00 (37%) [===-------]` |
+| 🖥️ **Hostname** *(optional, off by default)* | Machine hostname for SSH / remote sessions | `devbox` |
 
 ### 🚀 Power Features (Also Pre-selected)
 | Feature | Description | Example |

@@ -12,6 +12,7 @@ export function generateBashStatusline(config: StatuslineConfig): string {
   const hasDirectory = config.features.includes('directory')
   const hasModel = config.features.includes('model')
   const hasContext = config.features.includes('context')
+  const hasHostname = config.features.includes('hostname')
 
   // Build usage feature config
   const usageConfig = {
@@ -51,6 +52,7 @@ ${config.colors ? generateBasicColors() : ''}
 ${hasUsage ? generateUsageUtilities() : ''}
 ${hasGit ? generateGitUtilities() : ''}
 ${generateBasicDataExtraction(hasDirectory, hasModel, hasContext)}
+${hasHostname ? generateHostnameCode() : ''}
 ${hasGit ? generateGitBashCode(gitConfig, config.colors) : ''}
 ${hasContext ? generateContextBashCode(config.colors) : ''}
 ${hasUsage ? generateUsageBashCode(usageConfig, config.colors) : ''}
@@ -159,6 +161,13 @@ fi
 `
 }
 
+function generateHostnameCode(): string {
+  return `
+# ---- hostname (not provided in Claude Code JSON; read from the system) ----
+host_name=$(hostname -s 2>/dev/null || echo "\${HOSTNAME:-unknown}")
+`
+}
+
 function generateContextBashCode(colors: boolean): string {
   return `
 # ---- context window calculation (native) ----
@@ -216,8 +225,11 @@ function generateDisplaySection(config: StatuslineConfig, gitConfig: any, usageC
 
   return `
 # ---- render statusline ----
-# Line 1: Core info (directory, git, model, claude code version, output style)
-${config.features.includes('directory') ? `printf '📁 %s%s%s' "$(dir_color)" "$current_dir" "$(rst)"` : ''}${gitConfig.enabled ? `
+# Line 1: Core info (hostname, directory, git, model, claude code version, output style)
+${config.features.includes('hostname') ? `if [ -n "$host_name" ] && [ "$host_name" != "unknown" ]; then
+  printf '🖥️  %s%s%s  ' "$(host_color)" "$host_name" "$(rst)"
+fi
+` : ''}${config.features.includes('directory') ? `printf '📁 %s%s%s' "$(dir_color)" "$current_dir" "$(rst)"` : ''}${gitConfig.enabled ? `
 if [ -n "$git_branch" ]; then
   printf '  🌿 %s%s%s' "$(git_color)" "$git_branch" "$(rst)"
 fi` : ''}${config.features.includes('model') ? `
